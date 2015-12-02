@@ -32,30 +32,25 @@ _要点提示：1. 理解Angular对Html的扩展属性和功用；
 项目中涉及到
 * controller/root_controller.js
 * controller/login_controller.js
-* service/auth.js  
+* service/auth.js 
+
 
 ### 侧栏中增加新栏目步骤
 每个栏目会对应正确的路由页面，通过在div容器中插入ng-view实现页面切换。下面以增加【新增用户】栏目为例说明。  
 
-在widget/router.js中增加正确的路由配置  
+在widget/router.js中增加正确的路由配置
 
-`   .when('/addAuth', {
+    .when('/addAuth', {
                 templateUrl: 'views/addAuth.html',
                 controller: 'addAuthCtrl'
             })`  
 
-在controller中增加控制器   
-angular.module('logApp').controller('addAuthCtrl', ['$scope', '$http', function ($scope, $http) {
+在controller中增加控制器  
+
+            angular.module('logApp').controller('addAuthCtrl', ['$scope', '$http', function ($scope, $http) {
+            ...
         $scope.updateStaticData();
-        $scope.title = "添加用户";	
-	...	
-			if ($scope.new_username=='') {
-				alert('请输入用户名');
-			} else if($scope.new_password==''){
-				alert('请输入密码');
-			}else if($scope.re_password==''){
-				alert('请确认密码');
-			}else if($scope.new_password==$scope.re_password){			
+        $scope.title = "添加用户";
             $http.post(url+'/madical-backend/user/addUser', {
             	    username:$scope.new_username,
             	    password:$scope.new_password,
@@ -75,7 +70,7 @@ angular.module('logApp').controller('addAuthCtrl', ['$scope', '$http', function 
 		
 		
         }
-    }]);       
+    }]); 
 
 ### 常用功能实现步骤
 

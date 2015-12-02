@@ -28,9 +28,54 @@ _要点提示：1. 理解Angular对Html的扩展属性和功用；
 
 ## 如何在现有框架模板上进行新的开发（下面以药信后台作例）
 ### 有权限的用户登录逻辑实现
-任何一个后台管理系统，打开index时，首先进入的应该是登录页面
+任何一个后台管理系统，打开index时，首先进入的应该是登录页面，通过输入正确的用户及密码可登录。
+项目中涉及到
+* controller/root_controller.js
+* controller/login_controller.js
+* service/auth.js  
 
-### 侧栏中增加新的栏目步骤
+### 侧栏中增加新栏目步骤
+每个栏目会对应正确的路由页面，通过在div容器中插入ng-view实现页面切换。下面以增加【新增用户】栏目为例说明。  
+
+在widget/router.js中增加正确的路由配置  
+
+`   .when('/addAuth', {
+                templateUrl: 'views/addAuth.html',
+                controller: 'addAuthCtrl'
+            })`  
+
+在controller中增加控制器   
+angular.module('logApp').controller('addAuthCtrl', ['$scope', '$http', function ($scope, $http) {
+        $scope.updateStaticData();
+        $scope.title = "添加用户";	
+	...	
+			if ($scope.new_username=='') {
+				alert('请输入用户名');
+			} else if($scope.new_password==''){
+				alert('请输入密码');
+			}else if($scope.re_password==''){
+				alert('请确认密码');
+			}else if($scope.new_password==$scope.re_password){			
+            $http.post(url+'/madical-backend/user/addUser', {
+            	    username:$scope.new_username,
+            	    password:$scope.new_password,
+            	    role:$scope.role
+            })
+            .success(function (data) {
+			    if (data.code === 0) {
+                    alertln(data.message);
+                } else {
+                    alertln("添加失败");
+                }
+
+            });
+			}else{
+				alert('输入密码不一致，请重新输入');
+			}
+		
+		
+        }
+    }]);       
 
 ### 常用功能实现步骤
 

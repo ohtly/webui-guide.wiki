@@ -127,9 +127,8 @@ _要点提示：
          "appPath": "app"
         }
 
-## 开发中遇到的问题解答
-
- - html中双向绑定数据的方式
+## 开发中遇到的问题解答    
+### html中双向绑定数据的方式
 
 比如在Ctrl中声明了一个变量
 
@@ -137,24 +136,36 @@ _要点提示：
 
      $scope.helloWorld='Hello World!';
 
-若直接写入html标签内
+可直接写入html标签内
 
     <span>{{helloWorld}}</span>
     
-若绑定到标签属性中，使用ng-model
+若绑定到表单元素中，使用ng-model
 
     <span ng-model="helloWorld"></span>
     
 
- - $scope的应用
+###  $scope的理解
 
 在控制模块中可通过$scope声明任意的变量、方法，然后在对应的html中使用。
+在AngularJS，一个子scope通常原型继承于它的父scope。应用于这个规则的表达式是一个使用scope:{...}的指令，这将创建一个『孤岛』scope（非原型继承）。这种构造通常在创建一个可复用组件指令的时候使用。
 
- - 发送服务端请求
+Scope继承通常是垂直的，并且你通常不需要知道它的发生，直到你尝试在子scope中使用2-way数据绑定到一个在父scope中定义的原始类型。scope不起作用的原因，很多是由于在它的父类中有同名的属性。AngularJS不会这么做，这是由JavaScript原型继承自己做的。新的AngularJS开发者经常不了解的是，ng-repeat、ng-switch、ng-view、ng-include都会创建一个新的子scope，所以问题经常在这些指令中出现。
+
+在你的model中，带有「.」将会确认原型继承在起作用。所以使用<input type="text" ng-model="someObj.prop1">比<input type="text" ng-model="prop1">更好。
+
+如果你真的想要（或需要）使用一个原始的方式，有两项工作：
+
+*   在子scope中，使用$parent.parentScopeProperty。这将阻止子scope创建它自己的属性。
+*   在父scope上创建一个方法，并且从子scope中调用它，传递原始值到父scope中（并不总是起作用）。
+
+
+###  发送服务端请求
 
 $http
 
-$cmsHttp
+$cmsHttp     
+
 两种方法的区别在于对服务端响应code的判断。
  - 第三方插件无法双向绑定问题
 

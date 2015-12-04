@@ -2,171 +2,28 @@
 
 ## [版本](https://github.com/ohtly/webui-guide/wiki#%E7%89%88%E6%9C%AC)
 
-## AngularJS简介
+## [AngularJS简介](https://github.com/ohtly/webui-guide/wiki#angularjs%E7%AE%80%E4%BB%8B)
 
-在Web前端开发中，通常会提到经典的MVC框架：
+## [网站后台管理系统常备功能](https://github.com/ohtly/webui-guide/wiki#%E7%BD%91%E7%AB%99%E5%90%8E%E5%8F%B0%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F%E5%B8%B8%E5%A4%87%E5%8A%9F%E8%83%BD)    
 
-* M（model）指的是开发中的业务模型，通常是与项目实际需求的相关数据和功能相关；
-* V(view)即页面渲染，通常是我们网站中的HTML+CSS实现的部分（不过也有针对view层的类库存在，比如ReactJS）；
-* C(controller)即网站开发中的控制模块，通常由Javascript编写，用于实现用户的动态交互。
+## [如何在现有框架模板上进行新的开发](https://github.com/ohtly/webui-guide/wiki#%E5%A6%82%E4%BD%95%E5%9C%A8%E7%8E%B0%E6%9C%89%E6%A1%86%E6%9E%B6%E6%A8%A1%E6%9D%BF%E4%B8%8A%E8%BF%9B%E8%A1%8C%E6%96%B0%E7%9A%84%E5%BC%80%E5%8F%91)    
 
-而AngualrJS就是前端开发中一个典型的MVC框架。更多[关于AngularJS](http://www.apjs.net/)。
+### [有权限的用户登录逻辑实现](https://github.com/ohtly/webui-guide/wiki#%E6%9C%89%E6%9D%83%E9%99%90%E7%9A%84%E7%94%A8%E6%88%B7%E7%99%BB%E5%BD%95%E9%80%BB%E8%BE%91%E5%AE%9E%E7%8E%B0)    
 
-***
+### [侧栏中增加新栏目步骤](https://github.com/ohtly/webui-guide/wiki#%E4%BE%A7%E6%A0%8F%E4%B8%AD%E5%A2%9E%E5%8A%A0%E6%96%B0%E6%A0%8F%E7%9B%AE%E6%AD%A5%E9%AA%A4)    
 
-_要点提示：
-1. 理解Angular对Html的扩展属性和功用；
-2.理解双向数据绑定和如何实现；_
+### [常用功能实现步骤](https://github.com/ohtly/webui-guide/wiki#%E5%B8%B8%E7%94%A8%E5%8A%9F%E8%83%BD%E5%AE%9E%E7%8E%B0%E6%AD%A5%E9%AA%A4)    
 
-## 网站后台管理系统常备功能
-* 文件更新和发布：
-新闻发布、图片及其他文件上传、消息推送；
-* 用户（会员）管理：
-用户的信息、密码修改，删除用户及新增用户；
-* 监控系统
+## [此框架中前端使用到的第三方插件](https://github.com/ohtly/webui-guide/wiki#%E6%AD%A4%E6%A1%86%E6%9E%B6%E4%B8%AD%E5%89%8D%E7%AB%AF%E4%BD%BF%E7%94%A8%E5%88%B0%E7%9A%84%E7%AC%AC%E4%B8%89%E6%96%B9%E6%8F%92%E4%BB%B6)      
 
-## 如何在现有框架模板上进行新的开发
-### 有权限的用户登录逻辑实现
-任何一个后台管理系统，打开index时，首先进入的应该是登录页面，通过输入正确的用户及密码可登录。
-项目中涉及到
-* controller/root_controller.js（body的控制器）
-* controller/login_controller.js（登录控制器）
-* service/auth.js （登录模块）
+## [开发中遇到的问题解答](https://github.com/ohtly/webui-guide/wiki#%E5%BC%80%E5%8F%91%E4%B8%AD%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94)        
+
+### [html中双向绑定数据的方式](https://github.com/ohtly/webui-guide/wiki#html%E4%B8%AD%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E6%95%B0%E6%8D%AE%E7%9A%84%E6%96%B9%E5%BC%8F)     
+
+###  [$scope的理解](https://github.com/ohtly/webui-guide/wiki#scope%E7%9A%84%E7%90%86%E8%A7%A3)
+
+###  [发送服务端请求](https://github.com/ohtly/webui-guide/wiki#%E5%8F%91%E9%80%81%E6%9C%8D%E5%8A%A1%E7%AB%AF%E8%AF%B7%E6%B1%82)
 
 
-### 侧栏中增加新栏目步骤
-每个栏目会对应正确的路由页面，通过在div容器中插入ng-view实现页面切换。下面以增加【新增用户】栏目为例说明。  
-
-在widget/router.js中增加正确的路由配置
-
-    .when('/addAuth', {
-                templateUrl: 'views/addAuth.html',
-                controller: 'addAuthCtrl'
-            })`  
-
-在controller中增加控制器addAuthCtrl  
-
-            angular.module('logApp').controller('addAuthCtrl', ['$scope', '$http', function ($scope, $http) {
-            ...
-        $scope.updateStaticData();
-        $scope.title = "添加用户";
-            $http.post(url+'/madical-backend/user/addUser', {
-            	    username:$scope.new_username,
-            	    password:$scope.new_password,
-            	    role:$scope.role
-            })
-            .success(function (data) {
-			    if (data.code === 0) {
-                    alertln(data.message);
-                } else {
-                    alertln("添加失败");
-                }
-
-            });
-			}else{
-				alert('输入密码不一致，请重新输入');
-			}
-        }
-    }]); 
-
-在view目录中增加addAuth.html
-在nav_controller.js中增加新的标签
-
-    var treeData = [
-           ...
-                {	label: '用户添加',
-                able: false,
-                data: {
-                description: 'addAuth'
-                		}
-                }
-        ];
-这样就可增加一个新的栏目及其功能页面
-![此处输入图片的描述][1]
-### 常用功能实现步骤
-经常需要增加的功能栏目有：
-
- - 用户管理系统    
-
- 新增用户 删除用户 修改用户
- - 监控系统    
-
- 数据监控 进程监控     
-
-任何一个新增功能都需要重复新增栏目的步骤，从服务端进行数据传输时，需要获得对应的功能接口。
-
-## 此框架中前端使用到的第三方插件
-
-    {
-        "name": "log",
-        "version": "0.0.0",
-        "dependencies": {
-        "angular": "1.4.5",
-        "json3": "^3.3.0",
-        "es5-shim": "^4.0.0",
-        "bootstrap": "^3.2.0",
-        "angular-animate": "1.4.5",
-        "angular-cookies": "1.4.5",
-        "angular-resource": "1.4.5",
-        "angular-route": "1.4.5",
-        "angular-sanitize": "1.4.5",
-        "angular-touch": "1.4.5",
-        "angular.treeview": "",
-        underscore": "~1.7.0",
-        "angular-datepicker": "1.0.12",
-        "bootbox": "*",
-        "angular-ueditor": "*",
-        "checklist-model": "~0.1.3",
-        "ng-file-upload": "~2.2.2",
-        "angular-bootstrap": "0.13.4"
-          },
-        "devDependencies": {
-            "angular-mocks": "1.4.5",
-            "angular-scenario": "1.4.5"
-          },
-         "appPath": "app"
-        }
-
-## 开发中遇到的问题解答    
-### html中双向绑定数据的方式
-
-比如在Ctrl中声明了一个变量
-
-   
-
-     $scope.helloWorld='Hello World!';
-
-可直接写入html标签内
-
-    <span>{{helloWorld}}</span>
-    
-若绑定到表单元素中，使用ng-model
-
-    <span ng-model="helloWorld"></span>
-    
-
-###  $scope的理解
-
-在控制模块中可通过$scope声明任意的变量、方法，然后在对应的html中使用。
-在AngularJS，一个子scope通常原型继承于它的父scope。应用于这个规则的表达式是一个使用scope:{...}的指令，这将创建一个『孤岛』scope（非原型继承）。这种构造通常在创建一个可复用组件指令的时候使用。
-
-Scope继承通常是垂直的，并且你通常不需要知道它的发生，直到你尝试在子scope中使用2-way数据绑定到一个在父scope中定义的原始类型。scope不起作用的原因，很多是由于在它的父类中有同名的属性。AngularJS不会这么做，这是由JavaScript原型继承自己做的。新的AngularJS开发者经常不了解的是，ng-repeat、ng-switch、ng-view、ng-include都会创建一个新的子scope，所以问题经常在这些指令中出现。
-
-在你的model中，带有「.」将会确认原型继承在起作用。所以使用<input type="text" ng-model="someObj.prop1">比<input type="text" ng-model="prop1">更好。
-
-如果你真的想要（或需要）使用一个原始的方式，有两项工作：
-
-*   在子scope中，使用$parent.parentScopeProperty。这将阻止子scope创建它自己的属性。
-*   在父scope上创建一个方法，并且从子scope中调用它，传递原始值到父scope中（并不总是起作用）。
-
-
-###  发送服务端请求
-
-$http
-
-$cmsHttp     
-
-两种方法的区别在于对服务端响应code的判断。
- - 第三方插件无法双向绑定问题
 
   [1]: http://ww3.sinaimg.cn/mw690/7403256fgw1eym7tbmf1aj20rv0ehmyg.jpg

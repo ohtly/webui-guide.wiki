@@ -190,4 +190,3 @@ $cookieStore可用于将数据存储到本地使用；$location可以暴露页�
 
   [1]: http://ww3.sinaimg.cn/mw690/7403256fgw1eym7tbmf1aj20rv0ehmyg.jpg
 
- <div><input tyep="button" style="width:60px;height:30px" value="回到顶部"></div>

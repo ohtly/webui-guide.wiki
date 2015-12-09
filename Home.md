@@ -80,7 +80,8 @@ _要点提示：
         }
     }]); 
 
-在view目录中增加addAuth.html
+在view目录中增加addAuth.html     
+
 在nav_controller.js中增加新的标签
 
     var treeData = [

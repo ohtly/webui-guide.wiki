@@ -178,9 +178,9 @@ $http
 $cmsHttp     
 
 两种方法的区别在于对服务端响应code的判断。
-### 第三方插件无法双向绑定问题     
+### <a name="datafailed">第三方插件无法双向绑定问题</a>     
 解决方法：使用到的<abn-tree>是一个Angular的控件，用于生成树状目录，但是无法实现即时的数据刷新，所以需要在 service/interface.js中定义setSelectListTreeDataAble  方法，用于手动刷新datatree。    
-### $cookieStore,$location的使用     
+### <a name="cookie">$cookieStore,$location的使用</a>     
 $cookieStore可用于将数据存储到本地使用；$location可以暴露页面的url，从中获取页面跳转时传的参数
 
 
